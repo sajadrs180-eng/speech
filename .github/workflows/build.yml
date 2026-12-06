@@ -59,7 +59,7 @@ jobs:
           file out/whisper-cli; ldd out/whisper-cli || true
       - name: Test
         run: |
-          sudo apt-get install -y ffmpeg >/dev/null
+          sudo apt-get update && sudo apt-get install -y ffmpeg >/dev/null
           cp wcpp/samples/jfk.wav /tmp/t.wav
           ffmpeg -y -v error -f lavfi -i color=c=black:s=160x90:d=11 -i /tmp/t.wav -shortest /tmp/t.mp4
           sed 's/-l fa/-l en/' out/transcribe.sh > /tmp/t.sh; cp /tmp/t.sh out/t_test.sh
